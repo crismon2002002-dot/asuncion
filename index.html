@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Asunción">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f7f3fb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Ley de la Asunción</title>
+<style>
+:root{--bg:#f7f3fb;--card:#fffdfa;--lila:#9b82c9;--lila2:#e9e0f5;--lila3:#c9b8e6;--oro:#c9a24d;--oro2:#f3e6c4;--t:#3a3048;--g:#857a93;--r:22px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--t);font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+body{background:radial-gradient(120% 60% at 50% 0%,#efe6fa 0%,var(--bg) 60%) fixed}
+.serif{font-family:"New York","Iowan Old Style",Georgia,serif}
+header{padding:calc(env(safe-area-inset-top) + 14px) 20px 6px;display:flex;justify-content:space-between;align-items:center;max-width:560px;margin:0 auto}
+header h1{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--lila);margin:0;font-weight:600}
+main{max-width:560px;margin:0 auto;padding:6px 16px calc(env(safe-area-inset-bottom) + 110px)}
+section.view{display:none;animation:fade .35s ease}
+section.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:28px;margin:8px 4px 14px;font-weight:600}
+h3{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin:22px 6px 10px;font-weight:600}
+.card{background:var(--card);border-radius:var(--r);padding:18px;margin:12px 0;box-shadow:0 2px 14px rgba(120,90,170,.08);border:1px solid rgba(201,184,230,.35)}
+.hero{background:linear-gradient(160deg,#fffaf0 0%,#f4ecff 100%);text-align:center;padding:30px 22px 22px}
+.hero .fecha{color:var(--oro);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.hero .af{font-size:27px;line-height:1.3;margin:16px 0 20px;color:#3b2d55}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;border:0;border-radius:16px;min-height:50px;padding:12px 18px;background:var(--lila2);color:var(--t);cursor:pointer}
+button:active{transform:scale(.97)}
+button.pri{background:linear-gradient(135deg,#a68bd3,#8a6fbf);color:#fff;font-weight:600;box-shadow:0 4px 14px rgba(138,111,191,.3)}
+button.oro{background:linear-gradient(135deg,#dcbc6e,#c9a24d);color:#fff;font-weight:600}
+button.ghost{background:transparent;color:var(--lila);padding:8px 10px;min-height:40px}
+button.icon{min-width:50px;font-size:22px;padding:8px}
+button.full{width:100%}
+textarea,input[type=text],input[type=date]{width:100%;font:inherit;border:1px solid var(--lila3);border-radius:16px;padding:14px;background:#fff;color:var(--t);outline:none}
+textarea:focus,input:focus{border-color:var(--lila)}
+textarea{min-height:170px;resize:vertical;line-height:1.55}
+.muted{color:var(--g);font-size:15px}
+.prompt{font-style:italic;color:var(--lila);margin:0 0 10px}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:14px 2px;border-top:1px solid #eee6f6;display:flex;gap:10px;align-items:flex-start}
+.list li:first-child{border-top:0}
+.list .tx{flex:1;white-space:pre-wrap;word-break:break-word}
+.list .d{font-size:13px;color:var(--oro);letter-spacing:.05em;margin-bottom:4px}
+.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,250,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #ece4f5;padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);display:flex;justify-content:space-around;z-index:5}
+nav button{background:none;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--g);padding:6px 2px;min-height:56px;border-radius:14px}
+nav button span{font-size:22px;line-height:1}
+nav button.on{color:var(--lila);background:var(--lila2)}
+/* SATS */
+.timer{width:230px;height:230px;margin:10px auto 18px;position:relative}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:48px;font-variant-numeric:tabular-nums;color:#4a3a66}
+.seg{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.seg button{min-width:84px}
+.seg button.on{background:var(--lila);color:#fff}
+ol.guia{padding-left:22px;margin:6px 0}
+ol.guia li{margin:6px 0}
+/* Reto */
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.dia{aspect-ratio:1;border-radius:14px;background:var(--lila2);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--g)}
+.dia.ok{background:linear-gradient(135deg,#e2c77f,#c9a24d);color:#fff;font-weight:600}
+.dia.hoy{outline:2px solid var(--lila);outline-offset:1px}
+.dia.fut{opacity:.5}
+.big{font-size:56px;font-weight:600;color:var(--oro);text-align:center;line-height:1}
+/* Deseos */
+.chk{display:inline-block;background:var(--oro2);color:#8a6a1e;border-radius:999px;padding:3px 10px;font-size:13px;margin-top:6px}
+.manif .tx{color:#6d5a2a}
+/* toast + confeti */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 92px);background:#3b2d55;color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;display:none;z-index:20;max-width:90%;text-align:center}
+.celebra{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.celebra i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:caer 2.6s ease-in forwards}
+@keyframes caer{to{transform:translateY(110vh) rotate(720deg);opacity:.6}}
+.modal{position:fixed;inset:0;background:rgba(59,45,85,.35);display:none;align-items:flex-end;justify-content:center;z-index:25}
+.modal.on{display:flex}
+.modal .sheet{background:var(--card);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 20px);max-height:88vh;overflow:auto}
+.bravo{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:29;pointer-events:none}
+.bravo div{background:rgba(255,250,240,.96);border-radius:26px;padding:26px 30px;text-align:center;font-size:24px;box-shadow:0 10px 40px rgba(120,90,170,.25);animation:pop .5s ease}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<header><h1>✦ Ley de la Asunción</h1><button class="ghost icon" id="btnAjustes" aria-label="Ajustes">⚙︎</button></header>
+<main>
+  <!-- HOY -->
+  <section class="view on" id="v-hoy">
+    <div class="card hero">
+      <div class="fecha" id="hoyFecha"></div>
+      <div class="af serif" id="afTexto"></div>
+      <div class="row">
+        <button class="icon" id="afFav" aria-label="Favorita">♡</button>
+        <button id="afOtra">Otra</button>
+        <button id="afHoy" class="ghost">Volver a la de hoy</button>
+      </div>
+    </div>
+    <div class="card" id="retoHoyCard">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="flex:1"><div class="muted">Reto de 21 días</div><div id="retoHoyTxt" style="font-weight:600"></div></div>
+        <button class="oro" id="retoHoyBtn">Hecho hoy</button>
+      </div>
+    </div>
+    <h3>Tus afirmaciones</h3>
+    <div class="card">
+      <div style="display:flex;gap:8px"><input type="text" id="propiaIn" placeholder="Escribe la tuya en presente: «Ya es mío…»"><button class="pri" id="propiaAdd">Añadir</button></div>
+      <ul class="list" id="propiasList" style="margin-top:8px"></ul>
+    </div>
+    <h3>Favoritas</h3>
+    <div class="card"><ul class="list" id="favList"></ul></div>
+  </section>
+
+  <!-- DIARIO -->
+  <section class="view" id="v-diario">
+    <h2 class="serif">Diario de scripting</h2>
+    <div class="card">
+      <p class="prompt serif">Escribe como si ya hubiera pasado.</p>
+      <input type="date" id="diaFecha" style="margin-bottom:10px">
+      <textarea id="diaTexto" placeholder="Hoy me siento tan agradecida porque…"></textarea>
+      <div class="row" style="justify-content:flex-end;margin-top:10px">
+        <button class="ghost hidden" id="diaCancel" style="display:none">Cancelar</button>
+        <button class="pri" id="diaGuardar">Guardar</button>
+      </div>
+    </div>
+    <h3>Entradas</h3>
+    <div class="card"><ul class="list" id="diaList"></ul></div>
+  </section>
+
+  <!-- SATS -->
+  <section class="view" id="v-sats">
+    <h2 class="serif">SATS · Visualización</h2>
+    <div class="card">
+      <div class="seg" id="satsSeg"><button data-m="5">5 min</button><button data-m="10">10 min</button><button data-m="15">15 min</button></div>
+      <div class="timer">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#efe7f8" stroke-width="5"/><circle id="satsArc" cx="50" cy="50" r="45" fill="none" stroke="url(#gr)" stroke-width="5" stroke-linecap="round" stroke-dasharray="282.74" stroke-dashoffset="0"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#b59be0"/><stop offset="1" stop-color="#d9b866"/></linearGradient></defs></svg>
+        <div class="num serif" id="satsNum">10:00</div>
+      </div>
+      <div class="row"><button class="pri" id="satsGo" style="min-width:140px">Empezar</button><button id="satsStop">Parar</button></div>
+      <p class="muted" style="text-align:center;margin:12px 0 0" id="satsInfo"></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">La escena que implica el deseo cumplido</h3>
+      <textarea id="satsEscena" style="min-height:110px" placeholder="Por ejemplo: alguien me abraza y me dice «¡Enhorabuena, lo has conseguido!»"></textarea>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Guía breve</h3>
+      <ol class="guia">
+        <li>Túmbate o siéntate cómoda y relaja el cuerpo hasta sentirte somnolienta.</li>
+        <li>Elige una escena corta que solo podría pasar si tu deseo ya estuviera cumplido.</li>
+        <li>Vívela en primera persona: mira desde tus ojos, escucha, toca, siente.</li>
+        <li>Repítela en bucle hasta que se sienta natural y real.</li>
+        <li>Si te duermes en ella, mejor: suéltala con la sensación de «ya está hecho».</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- RETO -->
+  <section class="view" id="v-reto">
+    <h2 class="serif">Reto de 21 días</h2>
+    <div class="card" style="text-align:center">
+      <div class="big serif" id="retoRacha">0</div>
+      <div class="muted" id="retoRachaTxt">días seguidos</div>
+      <div class="muted" id="retoProg" style="margin-top:6px"></div>
+      <button class="oro full" id="retoBtn" style="margin-top:16px">Hecho hoy ✦</button>
+    </div>
+    <div class="card"><div class="grid" id="retoGrid"></div></div>
+    <div class="card muted">Cada día: lee tu afirmación, escribe una línea en el diario o haz unos minutos de SATS. Lo importante es vivir desde el final, no hacerlo perfecto.</div>
+    <div class="row"><button class="ghost" id="retoReset">Empezar el reto de nuevo</button></div>
+  </section>
+
+  <!-- DESEOS -->
+  <section class="view" id="v-deseos">
+    <h2 class="serif">Mis deseos</h2>
+    <div class="card">
+      <div style="display:flex;gap:8px"><input type="text" id="deseoIn" placeholder="Escribe un deseo…"><button class="pri" id="deseoAdd">Añadir</button></div>
+    </div>
+    <h3>En camino</h3>
+    <div class="card"><ul class="list" id="deseoList"></ul></div>
+    <h3>✦ Manifestados</h3>
+    <div class="card"><ul class="list" id="manifList"></ul></div>
+  </section>
+</main>
+
+<nav id="nav">
+  <button data-v="hoy" class="on"><span>☾</span>Hoy</button>
+  <button data-v="diario"><span>✎</span>Diario</button>
+  <button data-v="sats"><span>◌</span>SATS</button>
+  <button data-v="reto"><span>✦</span>Reto</button>
+  <button data-v="deseos"><span>♡</span>Deseos</button>
+</nav>
+
+<div class="modal" id="ajustes"><div class="sheet">
+  <h2 class="serif" style="margin-top:0">Copia de seguridad</h2>
+  <p class="muted">Todo se guarda solo en este iPhone. Exporta una copia de vez en cuando y guárdala en Archivos o iCloud Drive.</p>
+  <button class="pri full" id="expBtn">Exportar copia (JSON)</button>
+  <div style="height:10px"></div>
+  <button class="full" id="impBtn">Importar copia</button>
+  <input type="file" id="impFile" accept="application/json,.json" style="display:none">
+  <div style="height:10px"></div>
+  <button class="ghost full" id="ajCerrar">Cerrar</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<div class="bravo" id="bravo"><div class="serif" id="bravoTxt"></div></div>
+
+<script>
+(function(){
+'use strict';
+var AF = [
+ 'Ya es mío. Lo sé, lo siento y doy las gracias.',
+ 'Soy la mujer que ya vive su deseo cumplido.',
+ 'Todo lo que imagino con sentimiento ya es real.',
+ 'Mi mundo refleja con fidelidad lo que asumo de mí.',
+ 'Estoy tranquila: el final ya está escrito y es precioso.',
+ 'Duermo cada noche en el sentimiento del deseo cumplido.',
+ 'Soy merecedora de todo lo bueno, y lo bueno me encuentra.',
+ 'El dinero llega a mí con facilidad y en abundancia.',
+ 'Vivo desde el final, no hacia él.',
+ 'Mi imaginación es mi realidad, y la uso con amor.',
+ 'Gracias por lo que ya tengo y por lo que ya es mío.',
+ 'Soy calma, soy certeza, soy la que ya lo tiene.',
+ 'Todo sucede a mi favor, siempre.',
+ 'Asumo lo mejor de mí y el mundo me lo confirma.',
+ 'Mi casa está llena de paz, risas y abundancia.',
+ 'Mi cuerpo está sano, fuerte y lleno de energía.',
+ 'Las personas me tratan con cariño y respeto porque así me veo.',
+ 'Ya he llegado. Solo disfruto del camino de vuelta a mí.',
+ 'Mi estado de ánimo es mi elección, y elijo la plenitud.',
+ 'Soy la causa; el mundo es el efecto.',
+ 'Lo que deseo también me desea a mí.',
+ 'Hoy me siento como si mi oración ya hubiera sido respondida.',
+ 'Me siento en el final y desde aquí todo es sencillo.',
+ 'Cada día confirmo mi nueva historia.',
+ 'Ya no persigo: atraigo y recibo.',
+ 'Mi autoconcepto es firme, luminoso y amoroso.',
+ 'Soy suficiente tal como soy, ahora mismo.',
+ 'Mis hijos son felices, sanos y están protegidos.',
+ 'Mi relación de pareja es tierna, divertida y estable.',
+ 'Tengo tiempo de sobra para todo lo que amo.',
+ 'Mi trabajo me llena y me recompensa con generosidad.',
+ 'Las oportunidades perfectas llegan a mí sin esfuerzo.',
+ 'Me rindo al sentimiento de «ya está hecho».',
+ 'No necesito pruebas: mi certeza es la prueba.',
+ 'Lo que asumo y persisto, se endurece en hecho.',
+ 'Me hablo con amor y el mundo me habla igual.',
+ 'Mi conversación interior es amable y llena de buenas noticias.',
+ 'Siempre consigo lo que asumo con fe.',
+ 'Me siento rica, libre y agradecida.',
+ 'Mi vida es fácil, alegre y abundante.',
+ 'Ya celebro lo que otros todavía no ven.',
+ 'Habito la escena del deseo cumplido como mi hogar.',
+ 'Soy magnética para la paz, el amor y la prosperidad.',
+ 'Cada respiración me ancla en mi nueva realidad.',
+ 'Soy la mujer que mis sueños necesitan, y ya lo soy.',
+ 'Todo encaja en el momento justo y de la forma perfecta.',
+ 'Mi mente está en calma y mi corazón, confiado.',
+ 'Estoy rodeada de personas que me quieren y me apoyan.',
+ 'Tomo decisiones con claridad y seguridad.',
+ 'Recibo con gratitud y doy con alegría.',
+ 'Mis deudas desaparecen y mis ahorros crecen.',
+ 'Disfruto de un descanso profundo y reparador.',
+ 'Mi presencia es luminosa, serena y bella.',
+ 'Lo imposible para otros es natural para mí.',
+ 'La vida me sonríe porque yo le sonrío a ella.',
+ 'Me trato como la persona que ya lo ha conseguido.',
+ 'Revivo cada día con amor y lo reescribo a mi favor.',
+ 'Siento la emoción de contárselo a quien más quiero: «¡Ya es realidad!».',
+ 'Mi sí interior es suficiente para que suceda.',
+ 'Soy fiel a mi deseo, y mi deseo me es fiel.',
+ 'Nada externo puede cambiar lo que ya he asumido.',
+ 'Estoy en el lugar perfecto, con las personas perfectas.',
+ 'Cada noche me duermo agradecida porque ya es mío.',
+ 'Mi imaginación crea, y yo elijo crear belleza.',
+ 'Hoy actúo, hablo y siento como la mujer que ya lo tiene.'
+];
+var KEY = 'asuncion.v1';
+var D = cargar();
+function cargar(){ try { var d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) return norm(d); } catch(e){} return norm({}); }
+function norm(d){ d.favs=d.favs||[]; d.propias=d.propias||[]; d.diario=d.diario||[]; d.sats=d.sats||{escena:'',min:10,sesiones:[]}; d.reto=d.reto||{inicio:hoy(),checks:[]}; d.deseos=d.deseos||[]; return d; }
+function guardar(){ try { localStorage.setItem(KEY, JSON.stringify(D)); } catch(e){ toast('No se ha podido guardar en este dispositivo'); } }
+function $(id){ return document.getElementById(id); }
+function el(t,cls,txt){ var e=document.createElement(t); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function iso(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function hoy(){ return iso(new Date()); }
+function deIso(s){ var p=s.split('-'); return new Date(+p[0],p[1]-1,+p[2]); }
+function bonita(s){ return deIso(s).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }
+function corta(s){ return deIso(s).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'}); }
+function diasEntre(a,b){ return Math.round((deIso(b)-deIso(a))/86400000); }
+function toast(m){ var t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(function(){t.style.display='none';},2600); }
+function celebrar(txt){
+  var c=el('div','celebra'); var cols=['#c9a24d','#e2c77f','#b59be0','#9b82c9','#f3e6c4'];
+  for(var i=0;i<70;i++){ var p=el('i'); p.style.left=Math.random()*100+'%'; p.style.background=cols[i%cols.length]; p.style.animationDelay=(Math.random()*.6)+'s'; p.style.animationDuration=(2+Math.random()*1.5)+'s'; c.appendChild(p); }
+  document.body.appendChild(c); setTimeout(function(){c.remove();},4200);
+  if(txt){ $('bravoTxt').textContent=txt; $('bravo').style.display='flex'; setTimeout(function(){$('bravo').style.display='none';},2400); }
+  if(navigator.vibrate) navigator.vibrate([40,60,40]);
+}
+
+// ---------- navegación ----------
+$('nav').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; ir(b.dataset.v); });
+function ir(v){ document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v);}); document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v);}); window.scrollTo(0,0); try{history.replaceState(null,'','#'+v);}catch(e){} }
+
+// ---------- afirmación del día ----------
+var afIdx = null;
+function todas(){ return AF.concat(D.propias.map(function(p){return p.texto;})); }
+function idxHoy(){ var n=Math.floor(deIso(hoy()).getTime()/86400000); return ((n*37)%AF.length+AF.length)%AF.length; }
+function pintaAf(){
+  var t = afIdx===null ? AF[idxHoy()] : todas()[afIdx % todas().length];
+  $('afTexto').textContent = t;
+  var fav = D.favs.indexOf(t) > -1; $('afFav').textContent = fav ? '♥' : '♡'; $('afFav').style.color = fav ? '#c9a24d' : '';
+  $('afHoy').style.display = afIdx===null ? 'none' : '';
+  $('hoyFecha').textContent = afIdx===null ? bonita(hoy()) : 'Otra afirmación';
+}
+$('afFav').onclick=function(){ var t=$('afTexto').textContent, i=D.favs.indexOf(t); if(i>-1) D.favs.splice(i,1); else { D.favs.unshift(t); toast('Guardada en favoritas'); } guardar(); pintaAf(); pintaFavs(); };
+$('afOtra').onclick=function(){ var n=todas().length, cur=afIdx===null?idxHoy():afIdx, k; do { k=Math.floor(Math.random()*n); } while(n>1 && k===cur); afIdx=k; pintaAf(); };
+$('afHoy').onclick=function(){ afIdx=null; pintaAf(); };
+function pintaFavs(){
+  var ul=$('favList'); ul.innerHTML='';
+  if(!D.favs.length){ ul.appendChild(el('li','muted','Toca ♡ en una afirmación para guardarla aquí.')); return; }
+  D.favs.forEach(function(t,i){ var li=el('li'); li.appendChild(el('div','tx serif',t)); var b=el('button','ghost icon','×'); b.setAttribute('aria-label','Quitar'); b.onclick=function(){ D.favs.splice(i,1); guardar(); pintaFavs(); pintaAf(); }; li.appendChild(b); ul.appendChild(li); });
+}
+function pintaPropias(){
+  var ul=$('propiasList'); ul.innerHTML='';
+  D.propias.forEach(function(p,i){ var li=el('li'); li.appendChild(el('div','tx serif',p.texto)); var b=el('button','ghost icon','×'); b.onclick=function(){ if(confirm('¿Borrar esta afirmación?')){ D.propias.splice(i,1); guardar(); pintaPropias(); } }; li.appendChild(b); ul.appendChild(li); });
+}
+$('propiaAdd').onclick=function(){ var v=$('propiaIn').value.trim(); if(!v) return; D.propias.unshift({id:uid(),texto:v}); $('propiaIn').value=''; guardar(); pintaPropias(); toast('Afirmación añadida'); };
+
+// ---------- diario ----------
+var editando=null;
+$('diaFecha').value=hoy();
+$('diaGuardar').onclick=function(){
+  var t=$('diaTexto').value.trim(); if(!t){ toast('Escribe algo primero'); return; }
+  var f=$('diaFecha').value||hoy();
+  if(editando){ var e=D.diario.find(function(x){return x.id===editando;}); if(e){ e.texto=t; e.fecha=f; e.editado=Date.now(); } toast('Entrada actualizada'); }
+  else { D.diario.push({id:uid(),fecha:f,texto:t,creado:Date.now()}); toast('Guardado. Ya es tuyo ✦'); }
+  editando=null; $('diaTexto').value=''; $('diaFecha').value=hoy(); $('diaCancel').style.display='none'; $('diaGuardar').textContent='Guardar';
+  guardar(); pintaDiario();
+};
+$('diaCancel').onclick=function(){ editando=null; $('diaTexto').value=''; $('diaFecha').value=hoy(); this.style.display='none'; $('diaGuardar').textContent='Guardar'; };
+function pintaDiario(){
+  var ul=$('diaList'); ul.innerHTML='';
+  var arr=D.diario.slice().sort(function(a,b){ return b.fecha.localeCompare(a.fecha) || b.creado-a.creado; });
+  if(!arr.length){ ul.appendChild(el('li','muted','Tu primera entrada aparecerá aquí.')); return; }
+  arr.forEach(function(e){
+    var li=el('li'), box=el('div','tx'); box.appendChild(el('div','d',corta(e.fecha))); var p=el('div','clamp',e.texto); p.onclick=function(){ p.classList.toggle('clamp'); }; box.appendChild(p); li.appendChild(box);
+    var ed=el('button','ghost icon','✎'); ed.setAttribute('aria-label','Editar'); ed.onclick=function(){ editando=e.id; $('diaTexto').value=e.texto; $('diaFecha').value=e.fecha; $('diaCancel').style.display=''; $('diaGuardar').textContent='Guardar cambios'; window.scrollTo({top:0,behavior:'smooth'}); $('diaTexto').focus(); };
+    var del=el('button','ghost icon','×'); del.setAttribute('aria-label','Borrar'); del.onclick=function(){ if(confirm('¿Borrar esta entrada?')){ D.diario=D.diario.filter(function(x){return x.id!==e.id;}); guardar(); pintaDiario(); } };
+    li.appendChild(ed); li.appendChild(del); ul.appendChild(li);
+  });
+}
+
+// ---------- SATS ----------
+var sats={fin:0,rest:0,tot:0,int:null,ctx:null,lock:null};
+function fmt(s){ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
+function pintaSeg(){ document.querySelectorAll('#satsSeg button').forEach(function(b){ b.classList.toggle('on', +b.dataset.m===D.sats.min); }); }
+function pintaTimer(rest,tot){ $('satsNum').textContent=fmt(rest); $('satsArc').setAttribute('stroke-dashoffset', (282.74*(1-rest/tot)).toFixed(2)); }
+function infoSats(){ var n=D.sats.sesiones.length, m=D.sats.sesiones.reduce(function(a,s){return a+s.min;},0); $('satsInfo').textContent = n ? n+(n===1?' sesión':' sesiones')+' · '+m+' minutos en total' : 'Elige la duración y cierra los ojos.'; }
+$('satsSeg').onclick=function(e){ var b=e.target.closest('button'); if(!b||sats.int) return; D.sats.min=+b.dataset.m; guardar(); pintaSeg(); pintaTimer(D.sats.min*60,D.sats.min*60); };
+$('satsEscena').value=D.sats.escena||''; $('satsEscena').oninput=function(){ D.sats.escena=this.value; guardar(); };
+function tono(){
+  try { var c=sats.ctx; if(!c) return; var t=c.currentTime;
+    [528,792,1056].forEach(function(f,i){ var o=c.createOscillator(), g=c.createGain(); o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(0.0001,t+i*.9); g.gain.exponentialRampToValueAtTime(0.18/(i+1),t+i*.9+.05); g.gain.exponentialRampToValueAtTime(0.0001,t+i*.9+3.2); o.connect(g); g.connect(c.destination); o.start(t+i*.9); o.stop(t+i*.9+3.3); });
+  } catch(e){}
+  if(navigator.vibrate) navigator.vibrate([300,200,300]);
+}
+function tick(){ var r=(sats.fin-Date.now())/1000; if(r<=0){ terminar(true); return; } pintaTimer(r,sats.tot); }
+$('satsGo').onclick=function(){
+  if(!sats.ctx){ try { var AC=window.AudioContext||window.webkitAudioContext; sats.ctx=new AC(); var b=sats.ctx.createBuffer(1,1,22050), s=sats.ctx.createBufferSource(); s.buffer=b; s.connect(sats.ctx.destination); s.start(0); } catch(e){} }
+  if(sats.ctx && sats.ctx.state==='suspended') sats.ctx.resume();
+  if(sats.int){ clearInterval(sats.int); sats.int=null; sats.rest=(sats.fin-Date.now())/1000; this.textContent='Seguir'; soltarLock(); return; }
+  if(!sats.rest){ sats.tot=D.sats.min*60; sats.rest=sats.tot; }
+  sats.fin=Date.now()+sats.rest*1000; sats.int=setInterval(tick,250); this.textContent='Pausa'; pedirLock(); tick();
+};
+$('satsStop').onclick=function(){ terminar(false); };
+function terminar(completa){
+  clearInterval(sats.int); sats.int=null; soltarLock();
+  if(completa){ tono(); D.sats.sesiones.push({fecha:hoy(),min:Math.round(sats.tot/60)}); guardar(); celebrar('Ya está hecho ✦'); }
+  sats.rest=0; $('satsGo').textContent='Empezar'; pintaTimer(D.sats.min*60,D.sats.min*60); infoSats();
+}
+function pedirLock(){ try { if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){sats.lock=l;}).catch(function(){}); } catch(e){} }
+function soltarLock(){ try { if(sats.lock){ sats.lock.release(); sats.lock=null; } } catch(e){} }
+document.addEventListener('visibilitychange',function(){ if(!document.hidden){ if(sats.int){ pedirLock(); tick(); } refrescarDia(); } });
+
+// ---------- reto 21 días ----------
+function racha(){
+  var set={}; D.reto.checks.forEach(function(c){set[c]=1;});
+  var d=new Date(); if(!set[iso(d)]) d.setDate(d.getDate()-1);
+  var n=0; while(set[iso(d)]){ n++; d.setDate(d.getDate()-1); } return n;
+}
+function checkHoy(){
+  var h=hoy(); if(D.reto.checks.indexOf(h)>-1){ toast('Ya lo marcaste hoy ✦'); return; }
+  if(diasEntre(D.reto.inicio,h)>=21 && !confirm('Tu reto ya pasó de los 21 días. ¿Empezar uno nuevo hoy?')) return;
+  if(diasEntre(D.reto.inicio,h)>=21){ D.reto={inicio:h,checks:[]}; }
+  D.reto.checks.push(h); guardar(); pintaReto();
+  var hechos=D.reto.checks.length;
+  if(hechos>=21) celebrar('¡Reto completado! 21 días ✦'); else celebrar(racha()+(racha()===1?' día':' días')+' seguidos ✦');
+}
+function pintaReto(){
+  var r=racha(), h=hoy(), dia=Math.min(21,diasEntre(D.reto.inicio,h)+1), hechos=D.reto.checks.filter(function(c){ var k=diasEntre(D.reto.inicio,c); return k>=0&&k<21; }).length;
+  $('retoRacha').textContent=r; $('retoRachaTxt').textContent=r===1?'día seguido':'días seguidos';
+  $('retoProg').textContent='Día '+dia+' de 21 · '+hechos+' completados';
+  var marcado=D.reto.checks.indexOf(h)>-1;
+  $('retoBtn').textContent = marcado ? 'Hoy ya está hecho ✓' : 'Hecho hoy ✦'; $('retoBtn').disabled=false; $('retoBtn').style.opacity=marcado?.6:1;
+  $('retoHoyBtn').textContent = marcado ? '✓ Hecho' : 'Hecho hoy'; $('retoHoyBtn').style.opacity=marcado?.6:1;
+  $('retoHoyTxt').textContent = 'Día '+dia+' de 21 · racha de '+r;
+  var g=$('retoGrid'); g.innerHTML='';
+  for(var i=0;i<21;i++){ var dd=deIso(D.reto.inicio); dd.setDate(dd.getDate()+i); var k=iso(dd); var c=el('div','dia',String(i+1)); if(D.reto.checks.indexOf(k)>-1) c.classList.add('ok'); if(k===h) c.classList.add('hoy'); if(k>h) c.classList.add('fut'); c.title=corta(k); g.appendChild(c); }
+}
+$('retoBtn').onclick=checkHoy; $('retoHoyBtn').onclick=checkHoy;
+$('retoReset').onclick=function(){ if(confirm('¿Empezar el reto de 21 días desde hoy? Se borrarán las marcas actuales.')){ D.reto={inicio:hoy(),checks:[]}; guardar(); pintaReto(); } };
+
+// ---------- deseos ----------
+$('deseoAdd').onclick=function(){ var v=$('deseoIn').value.trim(); if(!v) return; D.deseos.unshift({id:uid(),texto:v,creado:hoy(),manifestado:null}); $('deseoIn').value=''; guardar(); pintaDeseos(); };
+function pintaDeseos(){
+  var a=$('deseoList'), b=$('manifList'); a.innerHTML=''; b.innerHTML='';
+  var pend=D.deseos.filter(function(x){return !x.manifestado;}), hech=D.deseos.filter(function(x){return x.manifestado;}).sort(function(x,y){return y.manifestado.localeCompare(x.manifestado);});
+  if(!pend.length) a.appendChild(el('li','muted','Escribe arriba lo que ya es tuyo.'));
+  if(!hech.length) b.appendChild(el('li','muted','Aquí brillarán tus deseos cumplidos.'));
+  pend.forEach(function(x){ var li=el('li'), t=el('div','tx'); t.appendChild(el('div',null,x.texto)); t.appendChild(el('div','muted','Desde el '+corta(x.creado))); li.appendChild(t);
+    var m=el('button','oro','¡Manifestado!'); m.style.minHeight='44px'; m.style.padding='8px 12px'; m.style.fontSize='15px'; m.onclick=function(){ x.manifestado=hoy(); guardar(); pintaDeseos(); celebrar('¡Manifestado! ✦'); };
+    var d=el('button','ghost icon','×'); d.onclick=function(){ if(confirm('¿Borrar este deseo?')){ D.deseos=D.deseos.filter(function(y){return y.id!==x.id;}); guardar(); pintaDeseos(); } };
+    li.appendChild(m); li.appendChild(d); a.appendChild(li); });
+  hech.forEach(function(x){ var li=el('li','manif'), t=el('div','tx'); t.appendChild(el('div',null,'✦ '+x.texto)); t.appendChild(el('span','chk','Manifestado el '+corta(x.manifestado))); li.appendChild(t);
+    var u=el('button','ghost icon','↺'); u.setAttribute('aria-label','Deshacer'); u.onclick=function(){ x.manifestado=null; guardar(); pintaDeseos(); };
+    li.appendChild(u); b.appendChild(li); });
+}
+
+// ---------- copia de seguridad ----------
+$('btnAjustes').onclick=function(){ $('ajustes').classList.add('on'); };
+$('ajCerrar').onclick=function(){ $('ajustes').classList.remove('on'); };
+$('ajustes').onclick=function(e){ if(e.target===this) this.classList.remove('on'); };
+$('expBtn').onclick=function(){
+  var datos=JSON.stringify({app:'asuncion',version:1,exportado:new Date().toISOString(),datos:D},null,2);
+  var nombre='asuncion-copia-'+hoy()+'.json', blob=new Blob([datos],{type:'application/json'});
+  try { var f=new File([blob],nombre,{type:'application/json'}); if(navigator.canShare && navigator.canShare({files:[f]})){ navigator.share({files:[f],title:nombre}).catch(function(){}); return; } } catch(e){}
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nombre; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1000); toast('Copia exportada');
+};
+$('impBtn').onclick=function(){ $('impFile').click(); };
+$('impFile').onchange=function(){
+  var f=this.files[0]; if(!f) return; var r=new FileReader();
+  r.onload=function(){ try { var j=JSON.parse(r.result); var d=j.datos||j; if(typeof d!=='object'||!(d.diario||d.deseos||d.reto||d.favs)) throw 0;
+      if(!confirm('Esto sustituirá lo que hay ahora en la app por la copia. ¿Continuar?')) return;
+      D=norm(d); guardar(); todo(); $('ajustes').classList.remove('on'); toast('Copia importada ✦'); } catch(e){ toast('Ese archivo no es una copia válida'); } };
+  r.readAsText(f); this.value='';
+};
+
+// ---------- arranque ----------
+var diaPintado=hoy();
+function refrescarDia(){ if(hoy()!==diaPintado){ diaPintado=hoy(); afIdx=null; todo(); } }
+function todo(){ pintaAf(); pintaFavs(); pintaPropias(); pintaDiario(); pintaSeg(); pintaTimer(D.sats.min*60,D.sats.min*60); infoSats(); $('satsEscena').value=D.sats.escena||''; pintaReto(); pintaDeseos(); }
+todo();
+var h=(location.hash||'').slice(1); if(['hoy','diario','sats','reto','deseos'].indexOf(h)>-1) ir(h);
+if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(function(){});
+window.__AF_COUNT = AF.length;
+})();
+</script>
+</body>
+</html>
